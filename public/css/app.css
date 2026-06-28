@@ -1,0 +1,243 @@
+/* 英語學習 App — 主樣式（綠白主題） */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f0f7f2;
+  color: #1a3a24;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── SPA View 切換 ── */
+.view {
+  display: none;
+  width: 100%;
+  max-width: 480px;
+  padding: 1rem;
+}
+.view.active {
+  display: block;
+}
+
+/* ── 卡片容器 ── */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(26, 92, 43, 0.12);
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: #1a5c2b;
+  margin-bottom: 0.75rem;
+}
+h2 {
+  font-size: 1.5rem;
+  color: #1a5c2b;
+  margin-bottom: 1rem;
+}
+p {
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 0.75rem;
+}
+
+/* ── 字數資訊 ── */
+.word-count {
+  font-size: 0.9rem;
+  color: #5a7a62;
+  margin-bottom: 1rem;
+  min-height: 1.2em;
+}
+
+/* ── 主按鈕 ── */
+.btn-primary {
+  display: inline-block;
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background: #1a5c2b;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+  text-align: center;
+  text-decoration: none;
+  margin-top: 0.5rem;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #145022;
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── 閃卡 Widget ── */
+#flashcard-widget {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  background: #e8f4ec;
+  border-radius: 8px;
+  border-left: 4px solid #1a5c2b;
+  font-size: 0.95rem;
+}
+#flashcard-link {
+  color: #1a5c2b;
+  font-weight: 600;
+  text-decoration: none;
+}
+#flashcard-link:hover {
+  text-decoration: underline;
+}
+#flashcard-done {
+  color: #2d7a3a;
+  margin: 0;
+}
+
+/* ── 錯誤訊息 ── */
+.error-msg {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: #fff3f3;
+  border: 1px solid #f5c6c6;
+  border-radius: 6px;
+  color: #c0392b;
+  font-size: 0.9rem;
+}
+
+/* ── 進度條 ── */
+.progress-bar-wrap {
+  background: #e8f4ec;
+  border-radius: 4px;
+  height: 6px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: #1a5c2b;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* ── 題號 ── */
+.question-num {
+  font-size: 0.85rem;
+  color: #5a7a62;
+  margin-bottom: 0.5rem;
+}
+
+/* ── 英文單字顯示 ── */
+.english-word {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1a5c2b;
+  text-align: center;
+  margin: 1.25rem 0 0.5rem;
+  letter-spacing: 0.02em;
+}
+.prompt-label {
+  text-align: center;
+  color: #5a7a62;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ── 選項格 ── */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.option-btn {
+  padding: 0.85rem 0.5rem;
+  background: #f0f7f2;
+  border: 2px solid #c2deca;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  text-align: center;
+  word-break: keep-all;
+}
+.option-btn:hover:not(:disabled) {
+  background: #d4edda;
+  border-color: #1a5c2b;
+}
+.option-btn.correct {
+  background: #d4edda;
+  border-color: #1a5c2b;
+  color: #1a5c2b;
+  font-weight: 600;
+}
+.option-btn.wrong {
+  background: #fce8e8;
+  border-color: #c0392b;
+  color: #c0392b;
+}
+.option-btn:disabled {
+  cursor: default;
+}
+
+/* ── 結果畫面 ── */
+.score-display {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a5c2b;
+  text-align: center;
+  margin: 0.75rem 0;
+}
+.score-label {
+  text-align: center;
+  font-size: 1rem;
+  color: #5a7a62;
+}
+.perfect-msg {
+  text-align: center;
+  color: #1a5c2b;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.missed-list {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0.75rem;
+  background: #f0f7f2;
+  border-radius: 8px;
+}
+.missed-list li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #c2deca;
+  font-size: 0.9rem;
+  color: #333;
+}
+.missed-list li:last-child {
+  border-bottom: none;
+}
+.missed-list .en-word {
+  font-weight: 700;
+  color: #1a5c2b;
+}
+.missed-list .zh-meaning {
+  color: #5a7a62;
+  margin-left: 0.5rem;
+}

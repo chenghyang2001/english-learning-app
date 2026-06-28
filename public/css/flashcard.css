@@ -1,0 +1,218 @@
+/* 英語閃卡 — CSS 3D 翻轉動畫 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f0f7f2;
+  color: #1a3a24;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: #1a5c2b;
+  color: #fff;
+}
+header a {
+  color: #c2f0d0;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+header a:hover {
+  text-decoration: underline;
+}
+header h1 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+#progress {
+  font-size: 1rem;
+  color: #5a7a62;
+  margin-bottom: 1.5rem;
+}
+
+/* ── 3D 翻轉容器 ── */
+.card-container {
+  perspective: 1000px;
+  width: 340px;
+  height: 200px;
+  margin: 0 auto 2rem;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  padding: 1.5rem;
+  gap: 0.5rem;
+}
+
+.card-front {
+  background: #e8f4ec;
+  color: #1a5c2b;
+  border: 2px solid #c2deca;
+}
+.card-front span {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.card-front small {
+  font-size: 0.8rem;
+  color: #5a7a62;
+}
+
+.card-back {
+  background: #1a5c2b;
+  color: #fff;
+  transform: rotateY(180deg);
+}
+.card-back span {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* ── 操作按鈕 ── */
+#controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 340px;
+}
+
+#btn-flip {
+  width: 100%;
+  padding: 0.85rem;
+  background: #1a5c2b;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#btn-flip:hover {
+  background: #145022;
+}
+
+#review-buttons {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.btn-danger,
+.btn-success {
+  flex: 1;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-danger {
+  background: #fce8e8;
+  color: #c0392b;
+  border: 2px solid #f5c6c6;
+}
+.btn-success {
+  background: #d4edda;
+  color: #1a5c2b;
+  border: 2px solid #a8d5b5;
+}
+.btn-danger:hover {
+  opacity: 0.8;
+}
+.btn-success:hover {
+  opacity: 0.8;
+}
+
+/* ── 摘要 ── */
+#summary {
+  text-align: center;
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(26, 92, 43, 0.12);
+  max-width: 340px;
+  width: 100%;
+}
+#summary h2 {
+  color: #1a5c2b;
+  margin-bottom: 1rem;
+}
+#summary p {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+#summary a {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.75rem 2rem;
+  background: #1a5c2b;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+#summary a:hover {
+  background: #145022;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  background: #1a5c2b;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}

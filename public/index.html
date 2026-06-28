@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英語詞彙測驗</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <!-- ── View 1: 開始畫面 ── -->
+  <section id="view-start" class="view active" role="main" aria-label="測驗開始畫面">
+    <div class="card">
+      <h1>英語詞彙測驗</h1>
+      <p>測試你的英語詞彙量！每題顯示一個英文單字，從 4 個中文選項中選出正確的意思。</p>
+      <div id="word-count-info" class="word-count" aria-live="polite"></div>
+      <button id="btn-start" class="btn-primary" disabled aria-disabled="true">
+        開始測驗
+      </button>
+      <div id="start-error" class="error-msg" role="alert" hidden></div>
+
+      <!-- 今日閃卡複習 Widget -->
+      <section id="flashcard-widget" style="display:none" aria-live="polite">
+        <a href="/flashcard.html" id="flashcard-link" style="display:none">
+          今日待複習 <strong id="due-count">0</strong> 張 →
+        </a>
+        <p id="flashcard-done" style="display:none">今天的複習已完成！🎉</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ── View 2: 測驗畫面 ── -->
+  <section id="view-quiz" class="view" role="main" aria-label="測驗題目畫面" aria-live="polite">
+    <div class="card">
+      <div class="progress-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="測驗進度">
+        <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+      </div>
+      <p id="question-num" class="question-num">第 1 / 10 題</p>
+      <p id="english-word" class="english-word" lang="en" aria-label="英文單字"></p>
+      <p class="prompt-label">這個英文單字的中文意思是？</p>
+      <div class="options-grid" role="group" aria-label="選項">
+        <button id="option-a" class="option-btn" data-option="a" aria-label="選項 A"></button>
+        <button id="option-b" class="option-btn" data-option="b" aria-label="選項 B"></button>
+        <button id="option-c" class="option-btn" data-option="c" aria-label="選項 C"></button>
+        <button id="option-d" class="option-btn" data-option="d" aria-label="選項 D"></button>
+      </div>
+      <div id="quiz-error" class="error-msg" role="alert" hidden></div>
+    </div>
+  </section>
+
+  <!-- ── View 3: 結果畫面 ── -->
+  <section id="view-results" class="view" role="main" aria-label="測驗結果畫面">
+    <div class="card">
+      <h2>測驗完成！</h2>
+      <p id="score-display" class="score-display" aria-live="polite"></p>
+      <p id="score-label" class="score-label"></p>
+      <div id="perfect-msg" class="perfect-msg" hidden>
+        滿分！表現超棒！
+      </div>
+      <ul id="missed-list" class="missed-list" aria-label="需要複習的單字" hidden></ul>
+      <button id="btn-again" class="btn-primary">再測一次</button>
+      <div id="results-error" class="error-msg" role="alert" hidden></div>
+    </div>
+  </section>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/quiz.js"></script>
+  <script>
+    (async function () {
+      try {
+        const res = await fetch("/api/words?due=true");
+        if (!res.ok) return;
+        const data = await res.json();
+        const count = data.count ?? (data.words ? data.words.length : 0);
+
+        const widget = document.getElementById("flashcard-widget");
+        widget.style.display = "";
+
+        if (count > 0) {
+          document.getElementById("due-count").textContent = count;
+          document.getElementById("flashcard-link").style.display = "";
+        } else {
+          document.getElementById("flashcard-done").style.display = "";
+        }
+      } catch (_) {
+        // API 失敗時靜默隱藏，不中斷首頁
+      }
+    })();
+  </script>
+</body>
+</html>
